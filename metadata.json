@@ -1,0 +1,8 @@
+{
+  "name": "Remix Nova Dental 4",
+  "description": "Nova Dental — Modern dental clinic specializing in aesthetic dentistry, orthodontics, implants, braces, and surgical care.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
