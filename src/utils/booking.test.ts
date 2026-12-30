@@ -1,61 +1,73 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  isStep1Valid,
-  formatPhoneInput,
-  validateStep2,
-  hasValidationErrors,
+  buildWhatsAppBookingMessage,
+  buildWhatsAppBookingUrl,
+  getTreatmentTitleBySlug,
+  normalizeWhatsAppNumber,
   resolveBookingPrefill,
 } from './booking';
 
-test('isStep1Valid requires both a valid treatment and doctor slug', () => {
-  assert.equal(isStep1Valid({ treatment: '', doctor: '' }), false);
-  assert.equal(isStep1Valid({ treatment: 'veneers', doctor: '' }), false);
-  assert.equal(isStep1Valid({ treatment: 'invalid-slug', doctor: 'emily-peterson' }), false);
-  assert.equal(isStep1Valid({ treatment: 'veneers', doctor: 'emily-peterson' }), true);
+test('normalizeWhatsAppNumber strips formatting characters and handles missing values', () => {
+  assert.equal(normalizeWhatsAppNumber('+1 (555) 123-4567'), '15551234567');
+  assert.equal(normalizeWhatsAppNumber('  +44 20 7946 0958  '), '442079460958');
+  assert.equal(normalizeWhatsAppNumber(''), '');
+  assert.equal(normalizeWhatsAppNumber(undefined), '');
+  assert.equal(normalizeWhatsAppNumber(null), '');
 });
 
-test('formatPhoneInput formats 10-digit domestic and +1 numbers cleanly', () => {
-  assert.equal(formatPhoneInput('5551234567'), '(555) 123-4567');
-  assert.equal(formatPhoneInput('+15551234567'), '+1 (555) 123-4567');
-  assert.equal(formatPhoneInput('555'), '(555');
-  assert.equal(formatPhoneInput(''), '');
+test('getTreatmentTitleBySlug resolves known service titles and ignores unknown slugs', () => {
+  const services = [
+    { slug: 'aesthetic-dentistry', plainTitle: 'Aesthetic dentistry' },
+    { slug: 'veneers', plainTitle: 'Veneers' },
+  ];
+
+  assert.equal(getTreatmentTitleBySlug('veneers', services), 'Veneers');
+  assert.equal(getTreatmentTitleBySlug('aesthetic-dentistry', services), 'Aesthetic dentistry');
+  assert.equal(getTreatmentTitleBySlug('unknown', services), null);
+  assert.equal(getTreatmentTitleBySlug('', services), null);
 });
 
-test('validateStep2 reports required, min length, phone digits, and email syntax errors', () => {
-  const emptyErrors = validateStep2({ name: '', phone: '', email: '', comment: '' });
-  assert.equal(emptyErrors.name, 'Please enter your full name');
-  assert.equal(emptyErrors.phone, 'Please enter your mobile number');
-  assert.equal(emptyErrors.email, 'Please enter your email');
-  assert.equal(hasValidationErrors(emptyErrors), true);
-
-  const shortErrors = validateStep2({
-    name: 'A',
-    phone: '555123',
-    email: 'invalid-email',
-    comment: '',
-  });
-  assert.equal(shortErrors.name, 'Name must be at least 2 characters');
-  assert.equal(shortErrors.phone, 'Please enter a valid mobile number');
-  assert.equal(shortErrors.email, 'Please enter a valid email address');
-
-  const validErrors = validateStep2({
-    name: 'Sophia Miller',
-    phone: '(555) 123-4567',
-    email: 'sophia@example.com',
-    comment: 'Prefer morning slot',
-  });
-  assert.equal(hasValidationErrors(validErrors), false);
+test('buildWhatsAppBookingMessage matches the exact required prefilled format', () => {
+  assert.equal(
+    buildWhatsAppBookingMessage('Veneers'),
+    'Hello, I would like to book an appointment.\n\nTreatment: Veneers'
+  );
+  assert.equal(
+    buildWhatsAppBookingMessage('  Aesthetic dentistry  '),
+    'Hello, I would like to book an appointment.\n\nTreatment: Aesthetic dentistry'
+  );
 });
 
-test('resolveBookingPrefill maps treatment and doctor slugs accurately', () => {
-  assert.deepEqual(resolveBookingPrefill({ treatment: 'implantation', doctor: 'liam-brooks' }), {
+test('buildWhatsAppBookingUrl encodes message properly and uses normalized configured number', () => {
+  const url = buildWhatsAppBookingUrl('+1 (555) 123-4567', 'Wisdom tooth extraction');
+  assert.equal(
+    url,
+    'https://wa.me/15551234567?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment.%0A%0ATreatment%3A%20Wisdom%20tooth%20extraction'
+  );
+
+  // Round-trip decoding matches the exact required text
+  const parsed = new URL(url!);
+  assert.equal(parsed.origin, 'https://wa.me');
+  assert.equal(parsed.pathname, '/15551234567');
+  assert.equal(
+    parsed.searchParams.get('text'),
+    'Hello, I would like to book an appointment.\n\nTreatment: Wisdom tooth extraction'
+  );
+});
+
+test('buildWhatsAppBookingUrl returns null when WhatsApp number or treatment is missing', () => {
+  assert.equal(buildWhatsAppBookingUrl('', 'Braces'), null);
+  assert.equal(buildWhatsAppBookingUrl('   ', 'Braces'), null);
+  assert.equal(buildWhatsAppBookingUrl('15551234567', ''), null);
+  assert.equal(buildWhatsAppBookingUrl('15551234567', '   '), null);
+  assert.equal(buildWhatsAppBookingUrl(undefined, 'Braces'), null);
+});
+
+test('resolveBookingPrefill keeps only valid treatment slugs', () => {
+  assert.deepEqual(resolveBookingPrefill({ treatment: 'implantation' }), {
     treatment: 'implantation',
-    doctor: 'liam-brooks',
   });
-
-  // Legacy data-book-doctor carrying a treatment slug falls back to treatment prefill cleanly
-  assert.deepEqual(resolveBookingPrefill({ doctor: 'aesthetic-dentistry' }), {
-    treatment: 'aesthetic-dentistry',
-  });
+  assert.deepEqual(resolveBookingPrefill({ treatment: 'invalid-slug' }), {});
+  assert.deepEqual(resolveBookingPrefill({}), {});
 });

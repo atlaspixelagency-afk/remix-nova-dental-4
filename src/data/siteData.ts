@@ -1,5 +1,24 @@
 import type { DoctorSlug } from '../utils/booking';
 
+export interface SiteContactConfig {
+  /** Digits-only international WhatsApp number (no '+', spaces, or dashes). */
+  whatsappNumber: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  email: string;
+  address: string;
+}
+
+export const SITE_CONFIG: SiteContactConfig = {
+  // Reuses the clinic's existing configured phone number (+1 (555) 123-4567).
+  // Replace with a real WhatsApp-enabled international number (digits only) before launch.
+  whatsappNumber: '15551234567',
+  phoneDisplay: '+1 (555) 123-4567',
+  phoneHref: 'tel:+15551234567',
+  email: 'hello@novadental.com',
+  address: '123 Smile Avenue, NY 10001',
+};
+
 export const STAR_5_URL =
   'https://cdn.prod.website-files.com/6a42c6bb158437a90659a312/6a4c2ac096de74d658d33b02_stars-5.svg';
 export const STAR_45_URL =

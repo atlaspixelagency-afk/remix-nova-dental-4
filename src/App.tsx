@@ -4,7 +4,7 @@ import { BookingModal } from './components/BookingModal';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { getServiceBySlug } from './data/services';
-import { PRIVACY_POLICY_CONTENT, TERMS_CONTENT } from './data/siteData';
+import { PRIVACY_POLICY_CONTENT, SITE_CONFIG, TERMS_CONTENT } from './data/siteData';
 import { HomePage } from './pages/HomePage';
 import { LegalPage } from './pages/LegalPage';
 import { ServicePage } from './pages/ServicePage';
@@ -94,11 +94,6 @@ export default function App() {
     setBookingOpen(false);
   }, []);
 
-  const handleBackHomeFromBooking = useCallback(() => {
-    setBookingOpen(false);
-    navigate('/');
-  }, [navigate]);
-
   const route = parseRoute(pathname);
 
   // Update document title to match active route cleanly
@@ -140,8 +135,8 @@ export default function App() {
       <BookingModal
         isOpen={bookingOpen}
         prefill={bookingPrefill}
+        whatsappNumber={SITE_CONFIG.whatsappNumber}
         onClose={closeBooking}
-        onBackHome={handleBackHomeFromBooking}
       />
     </div>
   );

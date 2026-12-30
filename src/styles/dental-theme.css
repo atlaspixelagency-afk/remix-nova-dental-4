@@ -2126,6 +2126,14 @@ ol {
   overflow: hidden;
 }
 
+.booking-modal__box.booking-modal__box--simple {
+  max-width: 58rem;
+  height: auto;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .booking-modal__inner {
   width: 100%;
   height: 100%;
@@ -2133,6 +2141,12 @@ ol {
   padding-bottom: 0.75rem;
   padding-left: 0.75rem;
   display: flex;
+}
+
+.booking-modal__box--simple .booking-modal__inner {
+  height: auto;
+  min-height: 0;
+  padding: 0;
 }
 
 .booking-modal__close-wrap {
@@ -2283,6 +2297,36 @@ ol {
   font-weight: var(--_fonts---button--weight);
   letter-spacing: var(--_fonts---button--spacing);
   margin-bottom: 2rem;
+}
+
+.booking-modal__box--simple .booking-modal__content {
+  padding: 2.75rem 3rem 2.5rem;
+}
+
+.booking-modal__box--simple .booking-form__title {
+  margin-bottom: 2.5rem;
+  padding-right: 4rem;
+}
+
+.booking-form__fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.booking-modal__box--simple .booking-form__field-label {
+  font-size: var(--_fonts---button--size);
+  line-height: var(--_fonts---button--line-height);
+  font-weight: var(--_fonts---button--weight);
+  letter-spacing: var(--_fonts---button--spacing);
+  margin-bottom: 1.5rem;
+  padding: 0;
+  color: var(--_colors---white-80);
+}
+
+.booking-modal__box--simple .booking-form__btns {
+  margin-top: 2.75rem;
 }
 
 .booking-form__field {
@@ -3362,12 +3406,17 @@ label.error,
 
   .booking-modal {
     height: 100svh;
-    padding: 1.13rem 0.5rem;
+    padding: 1rem 0.75rem;
   }
 
   .booking-modal__box {
     height: 100%;
     max-height: none;
+  }
+
+  .booking-modal__box.booking-modal__box--simple {
+    height: auto;
+    max-height: 92svh;
   }
 
   .booking-modal__inner {
@@ -3378,8 +3427,9 @@ label.error,
     display: none;
   }
 
-  .booking-modal__content {
-    padding: 1.5rem 1rem;
+  .booking-modal__content,
+  .booking-modal__box--simple .booking-modal__content {
+    padding: 1.75rem 1rem 1.5rem;
   }
 
   .booking-modal__close-wrap {
@@ -3401,6 +3451,16 @@ label.error,
 
   .booking-form__title {
     margin-bottom: 3rem;
+  }
+
+  .booking-modal__box--simple .booking-form__title {
+    margin-bottom: 1.75rem;
+    padding-right: 3rem;
+  }
+
+  .booking-modal__box--simple .booking-form__field-label {
+    font-size: 1rem;
+    margin-bottom: 1rem;
   }
 
   .booking-form__title.in-step-3,
@@ -3446,10 +3506,11 @@ label.error,
     display: flex;
   }
 
-  .booking-form__btns {
+  .booking-form__btns,
+  .booking-modal__box--simple .booking-form__btns {
     grid-column-gap: 0.13rem;
     grid-row-gap: 0.13rem;
-    margin-top: 3rem;
+    margin-top: 2rem;
   }
 
   .booking-form__btns .btn {
