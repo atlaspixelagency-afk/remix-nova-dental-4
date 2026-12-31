@@ -3713,3 +3713,660 @@ label.error,
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   Smile Simulator Section (Scoped & Adapted to Nova Dental Theme)
+   Uses px units so fluid root font-size at tablet widths never shrinks controls.
+   ========================================================================== */
+.smile-sim {
+  width: 100%;
+  background-color: var(--_colors---white);
+  padding: 32px 0 56px;
+  scroll-margin-top: 64px;
+}
+
+.smile-sim__stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(520px, calc(100svh - 110px), 660px);
+  border-radius: 12px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  background-color: var(--_colors---dark);
+}
+
+.smile-sim__loading {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2d2f34 0%, #222326 60%, #141517 100%);
+  color: var(--_colors---white-80);
+  font-family: var(--_fonts---body-2--family);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.smile-sim__base-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  display: block;
+}
+
+.smile-sim__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  cursor: default;
+  touch-action: pan-y;
+  display: block;
+}
+
+.smile-sim__canvas.is-mirror-active {
+  cursor: none;
+  touch-action: none;
+}
+
+.smile-sim__scrim {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 15;
+}
+
+.smile-sim__scrim--top {
+  top: 0;
+  height: 144px;
+  background: linear-gradient(
+    to bottom,
+    rgba(22, 23, 26, 0.58) 0%,
+    rgba(22, 23, 26, 0.22) 55%,
+    transparent 100%
+  );
+}
+
+.smile-sim__scrim--bottom {
+  bottom: 0;
+  height: 112px;
+  background: linear-gradient(
+    to top,
+    rgba(22, 23, 26, 0.48) 0%,
+    rgba(22, 23, 26, 0.16) 55%,
+    transparent 100%
+  );
+}
+
+/* Custom Dental Mirror Cursor */
+.smile-sim__mirror-cursor {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  will-change: transform;
+}
+
+.smile-sim__mirror-cursor-svg {
+  display: block;
+  transform: translate(-36px, -36px);
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.38));
+}
+
+/* Top-Left Heading */
+.smile-sim__header {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.smile-sim__header-inner {
+  max-width: 384px;
+}
+
+.smile-sim__title {
+  margin: 0;
+  color: var(--_colors---white);
+  font-family: var(--_fonts---h2--family-grotesk);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.22);
+}
+
+.smile-sim__title-serif {
+  font-family: var(--_fonts---h2--family-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+}
+
+/* Left-Center Helper Bubble + 7 Problem Buttons */
+.smile-sim__controls {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  pointer-events: none;
+}
+
+.smile-sim__helper {
+  position: relative;
+  margin-left: 44px;
+  pointer-events: auto;
+  background-color: var(--_colors---dark);
+  color: var(--_colors---white);
+  border: 1px solid var(--_colors---white-25);
+  font-family: var(--_fonts---body-2--family);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 7px 12px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  max-width: 280px;
+}
+
+.smile-sim__helper-tail {
+  position: absolute;
+  bottom: -6px;
+  left: 16px;
+  width: 10px;
+  height: 10px;
+  background-color: var(--_colors---dark);
+  border-right: 1px solid var(--_colors---white-25);
+  border-bottom: 1px solid var(--_colors---white-25);
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+.smile-sim__problems {
+  margin-left: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.smile-sim__problem-slot {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.smile-sim__problem-slot.is-active {
+  z-index: 20;
+}
+
+.smile-sim__problem-slot:not(.is-active):hover,
+.smile-sim__problem-slot:not(.is-active):focus-within {
+  z-index: 30;
+}
+
+.smile-sim__problem-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  height: 40px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--_colors---dark-30);
+  background-color: rgba(255, 255, 255, 0.96);
+  color: var(--_colors---dark);
+  font-family: var(--_fonts---body-2--family);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.smile-sim__problem-btn:hover {
+  border-color: var(--_colors---dark);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+}
+
+.smile-sim__problem-btn.is-active {
+  background-color: var(--_colors---dark);
+  color: var(--_colors---white);
+  border-color: var(--_colors---white-40);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+}
+
+.smile-sim__problem-btn:focus-visible {
+  outline: 2px solid var(--_colors---white);
+  outline-offset: 2px;
+}
+
+.smile-sim__problem-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.smile-sim__tooth-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.smile-sim__problem-expand {
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns 0.22s ease-out;
+}
+
+.smile-sim__problem-btn.is-active .smile-sim__problem-expand,
+.smile-sim__problem-btn:hover .smile-sim__problem-expand,
+.smile-sim__problem-btn:focus-visible .smile-sim__problem-expand {
+  grid-template-columns: 1fr;
+}
+
+.smile-sim__problem-expand-inner {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.smile-sim__problem-label {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  padding: 0 13px 0 2px;
+  color: var(--_colors---dark);
+  opacity: 0;
+  transform: translateX(-6px);
+  will-change: opacity, transform;
+  transition: opacity 0.08s ease-in, transform 0.08s ease-in;
+}
+
+.smile-sim__problem-btn:hover .smile-sim__problem-label,
+.smile-sim__problem-btn:focus-visible .smile-sim__problem-label {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.2s ease-out 0.07s, transform 0.2s ease-out 0.07s;
+}
+
+.smile-sim__problem-btn.is-active .smile-sim__problem-label {
+  color: var(--_colors---white);
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.2s ease-out 0.07s, transform 0.2s ease-out 0.07s;
+}
+
+/* Desktop Floating Care Card */
+.smile-sim__care-card {
+  display: block;
+  position: absolute;
+  top: calc(50% + 50px);
+  right: 24px;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 300px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--_colors---dark-10);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+  padding: 16px;
+}
+
+.smile-sim__care-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.smile-sim__care-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background-color: var(--_colors---dark-04);
+  border: 1px solid var(--_colors---dark-10);
+  color: var(--_colors---dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.smile-sim__care-svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.smile-sim__care-problem {
+  font-family: var(--_fonts---body-2--family);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--_colors---primary-gray);
+}
+
+.smile-sim__care-title {
+  margin: 10px 0 0;
+  font-family: var(--_fonts---h2--family-grotesk);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: var(--_colors---dark);
+  text-wrap: balance;
+}
+
+.smile-sim__care-box {
+  margin-top: 9px;
+  border-radius: 7px;
+  background-color: var(--_colors---dark-04);
+  border: 1px solid var(--_colors---dark-10);
+  padding: 8px 11px;
+  font-family: var(--_fonts---body-2--family);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--_colors---dark-80);
+}
+
+.smile-sim__care-cta {
+  margin-top: 12px;
+  width: 100%;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: var(--_colors---dark);
+  color: var(--_colors---white);
+  font-family: var(--_fonts---button--family);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.smile-sim__care-cta:hover {
+  background-color: var(--_colors---primary-gray);
+}
+
+.smile-sim__care-cta:focus-visible {
+  outline: 2px solid var(--_colors---dark);
+  outline-offset: 2px;
+}
+
+/* Bottom-Center Reset Button + Mirror Pill Dock */
+.smile-sim__dock-wrap {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.smile-sim__reset-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--_colors---dark-10);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+  color: var(--_colors---primary-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.smile-sim__reset-btn:hover {
+  transform: scale(1.05);
+  color: var(--_colors---dark);
+  border-color: var(--_colors---dark-30);
+}
+
+.smile-sim__reset-btn.is-scrubbed {
+  color: var(--_colors---dark);
+  border-color: var(--_colors---dark);
+}
+
+.smile-sim__reset-btn:focus-visible {
+  outline: 2px solid var(--_colors---white);
+  outline-offset: 2px;
+}
+
+.smile-sim__dock {
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--_colors---dark-10);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+  padding: 6px 6px 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.smile-sim__dock-mirror {
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.smile-sim__mirror-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background-color: var(--_colors---dark);
+  border: 1.5px solid var(--_colors---dark);
+  color: var(--_colors---white);
+  font-family: var(--_fonts---button--family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.smile-sim__mirror-btn:hover {
+  background-color: var(--_colors---primary-gray);
+  border-color: var(--_colors---primary-gray);
+}
+
+.smile-sim__mirror-btn.is-active {
+  background-color: var(--_colors---white);
+  border-color: var(--_colors---dark);
+  color: var(--_colors---dark);
+}
+
+.smile-sim__mirror-btn.is-active:hover {
+  background-color: var(--_colors---dark-04);
+}
+
+.smile-sim__mirror-btn:focus-visible {
+  outline: 2px solid var(--_colors---dark);
+  outline-offset: 2px;
+}
+
+/* Tablet / Below lg: hide desktop care card (matching original layout) */
+@media (max-width: 1023px) {
+  .smile-sim__care-card {
+    display: none;
+  }
+
+  .smile-sim__helper,
+  .smile-sim__problems {
+    margin-left: 0;
+  }
+
+  .smile-sim__title {
+    font-size: 22px;
+  }
+
+  .smile-sim__header-inner {
+    max-width: 280px;
+  }
+}
+
+/* Small tablet / Mobile */
+@media (max-width: 639px) {
+  .smile-sim {
+    padding: 16px 0 40px;
+  }
+
+  .smile-sim__stage {
+    height: 540px;
+    border-radius: 10px;
+  }
+
+  .smile-sim__scrim--top {
+    height: 120px;
+  }
+
+  .smile-sim__scrim--bottom {
+    height: 96px;
+  }
+
+  .smile-sim__header {
+    top: 14px;
+    left: 14px;
+  }
+
+  .smile-sim__header-inner {
+    max-width: 205px;
+  }
+
+  .smile-sim__title {
+    font-size: 18px;
+    line-height: 1.12;
+  }
+
+  .smile-sim__controls {
+    left: 14px;
+    gap: 7px;
+  }
+
+  .smile-sim__helper {
+    max-width: 136px;
+    font-size: 10px;
+    line-height: 1.28;
+    padding: 5px 8px;
+    border-radius: 7px;
+  }
+
+  .smile-sim__helper-tail {
+    width: 9px;
+    height: 9px;
+    left: 11px;
+    bottom: -5px;
+  }
+
+  .smile-sim__problems {
+    gap: 4px;
+  }
+
+  .smile-sim__problem-slot {
+    width: 31px;
+    height: 31px;
+  }
+
+  .smile-sim__problem-btn {
+    height: 31px;
+    border-radius: 7px;
+  }
+
+  .smile-sim__problem-icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .smile-sim__tooth-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .smile-sim__problem-label {
+    max-width: 106px;
+    white-space: normal;
+    font-size: 9.5px;
+    line-height: 1.1;
+    padding: 0 8px 0 2px;
+  }
+
+  .smile-sim__dock-wrap {
+    bottom: 15px;
+    gap: 7px;
+  }
+
+  .smile-sim__reset-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .smile-sim__dock {
+    padding: 4px 5px 4px 10px;
+    gap: 7px;
+  }
+
+  .smile-sim__dock-mirror {
+    width: 32px;
+    height: 18px;
+  }
+
+  .smile-sim__mirror-btn {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+}
+

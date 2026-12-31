@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { initStaggerLinks } from '../animations/globalAnimations';
 import { initHomeAnimations } from '../animations/homeAnimations';
 import { CtaSection } from '../components/CtaSection';
+import { SmileSimulatorSection } from '../components/SmileSimulatorSection';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { HOME_SERVICES_GRID } from '../data/services';
 import { HOME_TESTIMONIALS, TEAM_MEMBERS, WHY_US_CARDS } from '../data/siteData';
@@ -125,6 +126,9 @@ export function HomePage({ onNavigate, onOpenBooking }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      {/* Smile Simulator Section */}
+      <SmileSimulatorSection onBook={() => onOpenBooking()} />
 
       {/* Services Section */}
       <section data-services="" className="services">
