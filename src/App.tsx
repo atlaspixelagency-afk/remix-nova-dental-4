@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollTrigger } from './animations/gsapConfig';
 import { BookingModal } from './components/BookingModal';
+import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { getServiceBySlug } from './data/services';
@@ -138,6 +139,8 @@ export default function App() {
         whatsappNumber={SITE_CONFIG.whatsappNumber}
         onClose={closeBooking}
       />
+
+      <FloatingWhatsAppButton whatsappNumber={SITE_CONFIG.whatsappNumber} />
     </div>
   );
 }
